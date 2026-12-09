@@ -135,7 +135,7 @@ module.exports = {
         process.cwd() + runPath + '/dist/',
         process.cwd() + runPath + '/src/',
       ].filter((path) => Fs.existsSync(path))
-      
+
       const stringFiles = await Filehound.create()
         .paths(process.cwd() + runPath, ...filePaths)
         .depth(0)
@@ -165,7 +165,9 @@ module.exports = {
         let fileContent = null
         try {
           fileContent = require(filePath)
-          if (null == fileContent) { throw new Error('Problem reading ' + filename + ' file\n') }
+          if (null == fileContent) {
+            throw new Error('Problem reading ' + filename + ' file\n')
+          }
           dataForChecks[fileName] = fileContent
         } catch (e) {
           console.error(e)
